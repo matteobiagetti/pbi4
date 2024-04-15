@@ -333,12 +333,12 @@ class DENSITIES:
             print('Grid = %d'%params['grid'])
             print('Fundamental frequency = %f h/Mpc' %params['kf'])
             print('Nyquist frequency = %f h/Mpc' %params['kN'])
-        dcl /= npart        # FFT normalization
-        dcl = fftn(dcl)
+        dcl_norm = dcl/npart        # FFT normalization
+        dcl_norm = fftn(dcl_norm)
         if self.verbose: print('Running Fcomb...')
-        dcl = fcomb(params['grid'], params['interpolation'], params['interlacing'], params['box'], dcl)   
+        dcl_norm = fcomb(params['grid'], params['interpolation'], params['interlacing'], params['box'], dcl_norm)   
         print('Done.\n')
-        return dcl
+        return dcl_norm
 
     def compute_density_multipoles(self, dcl, params = None):
         '''

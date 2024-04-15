@@ -1,7 +1,7 @@
 # This library is designed to read Gadget format I, format II and hdf5 files
 import numpy as np
-import Utils.readsnap as readsnap
-import sys,os,h5py
+import readsnap
+import sys,os,h5py,hdf5plugin
 
 # find snapshot name and format
 def fname_format(snapshot):
@@ -76,33 +76,6 @@ class header:
         # km/s/(Mpc/h)
         self.Hubble = 100.0*np.sqrt(self.omega_m*(1.0+self.redshift)**3+self.omega_l)
 
-
-def read_gadget_header( ifile):
-    '''
-    Routine to read the gadget2 header. It prints a few values read
-    from the header as a cross-check against input values in the params
-    dictionary.
-    '''
-    # input files
-    snapshot = ifile
-    # read header
-    g_header   = header(snapshot)
-    BoxSize  = g_header.boxsize#/1e3  #Mpc/h
-    Nall     = g_header.nall[1]         #Total number of particles
-    Omega_m  = g_header.omega_m      #value of Omega_m
-    Omega_l  = g_header.omega_l      #value of Omega_l
-    redshift = g_header.redshift     #redshift of the snapshot
-    NumFile  = g_header.filenum      #number of files
-
-    print('Gadget CDM particles\n')
-    print(' Total number of files: %d' %NumFile)
-    print(' Total number of particles: %d\n' %Nall)
-    print(' Checking on user input...\n')
-    
-    print('Box size read from Gadget header: %f'%BoxSize)
-    print('Redshift read from Gadget header: %f'%redshift)
-    print('Omega_m read from Gadget header: %f'%Omega_m)
-    return Nall, NumFile
 
 # This function reads a block of an individual file of a gadget snapshot
 def read_field(snapshot, block, ptype):

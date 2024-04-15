@@ -146,11 +146,11 @@ class IO:
             print('FILE: %s\n' %params['ifile'])
             ptype=1
             npart = readgadget.header(params['ifile']).npart[ptype]
-            pos = readgadget.read_field(params['ifile'], "POS ", ptype)     #positions in Mpc/h
+            pos = readgadget.read_block(params['ifile'], "POS ", [ptype])     #positions in Mpc/h
             #pos /= 1e3      #for Arepo and Gadget3
             if params['multipoles']:
                 print('Displacing along the LOS: (%.1f,%.1f,%.1f)'%(params['los'][0],params['los'][1],params['los'][2]))
-                Vel = readgadget.read_field(params['ifile'], "VEL ", ptype)     #peculiar velocities in km/s
+                Vel = readgadget.read_block(params['ifile'], "VEL ", [ptype])     #peculiar velocities in km/s
                 pos[:] += Vel[:]*params['los']/params['Hz']*(1.+params['z'])    #note that readgadget already multiplies by the infamous sqrt(a)  
         if params['cat'] == 'eos':         
             print('Reading EOS Rockstar halos.\n')
